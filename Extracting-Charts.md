@@ -1,0 +1,180 @@
+**[TO DO:**
+**-	SW: file extract command, extracting charts and jackets**
+**- ST: find jacket location]**
+
+# Extract Charts
+Before we start porting charts to other games, the first thing we need are chart files.
+
+|Version|Size							|
+|-------|-----------------|
+|AC 4MAX|**67 GB**				|
+|AC 2		|**20 GB**				|
+|SW			|1.5 GB						|
+|APP		|1.3 GB	(partial)	|
+|SW DLC	|~45 MB per				|
+|ST			|507 MB						|
+
+## Downloading from APP's servers [EASIEST]
+**DOWNLOADER PROGRAM BUGGED, ONLY DOWNLOADS AUDIO FOR ~145 / 639 SONGS!**
+Contains some early exclusives.
+
+NOTE: You do not need the mobile game to do this. All data is freely available on Taito's servers.
+
+For example: [https://dl.sp-taitostation.com/ios/gc2/tuneFile202008051122.pak](https://dl.sp-taitostation.com/ios/gc2/tuneFile202008051122.pak).
+
+
+**Requirements:**
+- [gcm-downloader](https://github.com/Walter-o/gcm-downloader)
+- [Python](https://www.python.org)
+
+1. Run `start.bat` included in [gcm-downloader](https://github.com/Walter-o/gcm-downloader) and wait for it to install dependancies.
+	- **if dependancy install is throwing error**, open `requirements.txt` and change `lxml==4.5.2` to `lxml`.
+2. Once the app is running, type `1` (download all chart files) and wait for it to download in `data/ios/gc2/`.
+3. Done! All ZIP files have a password of **`eiprblFFv69R83J5`**.
+
+**[I have no idea what to do about `d4dja.zip` crashing the program, by the way.]**
+
+
+
+## AC [RECOMMENDED]
+Most expansive song list in the series.
+
+**Requirements:**
+- Dump of AC
+
+**Data is unencrypted in `data/stage`. It's that simple.**
+```
+data/
+	boot/
+		stage_param.dat
+	stage/
+		2d/
+			[.dds jacket files]
+		sound/
+			[.wav audio files]
+
+		[.dat chart files]
+```
+
+
+## SW
+**NOTE: extraction does not include audio!**
+Currently the only version being updated, including all the newest songs.
+
+**Requirements:**
+- [Groove Coaster Wai Wai Party!!!](https://www.nintendo.com/en-ca/store/products/groove-coaster-wai-wai-party-switch/)
+- [Switch-Toolbox](https://github.com/KillzXGaming/Switch-Toolbox)
+- Modded Switch (for dumping `.nsp` *or* `.xci` files. If already obtained, skip these)
+	- [Goldleaf](https://www.gamebrew.org/wiki/Goldleaf_Switch) (or any other game dumping homebrew)
+	- [nstool](https://github.com/jakcron/nstool) (or any other `.nsp` / `.xci` dumping software)
+	- [Lockpick RCM](https://github.com/shchmue/Lockpick_RCM) (can be skipped if you already have keys)
+
+
+### Extracting NSP
+**If you already have `.nsp` *or* `.xci` files, you can skip this step.**
+
+We will be using *Goldleaf* for this step.
+1. From the home menu, go to `Manage console contents/SD card/GROOVE COASTER WAI WAI PARTY!!!`.
+2. Click on which thing to dump, then click `Export`.
+3. Done! Dumps will be stored on SD as `switch/Goldleaf/export/title/###.nsp`.
+
+|Content				|Size		|
+|---------------|-------|
+|Base game			|1530 MB|
+|Update (1.0.18)| 588 MB|
+|DLC						| ~40 MB|
+
+
+### Extracting Files
+**[I GOT IT TO EXTRACT ONCE, BUT I DO NOT KNOW HOW TO FORMAT COMMAND]**
+
+We will be using nstool for this.
+1. Drag `nstool.exe` in the command prompt, then type `-x [...]`
+2. Command should look like `nstool.exe -x [...]`
+
+### Extracting Charts (`.dat.gz` ⇒ `.dat`)
+[use a program like 7zip which has multi zip extraction]
+
+### Extracting Jackets (`.bntx` ⇒ `.dds`)
+[in Switch-Toolbox, click Tools/Batch Export Textures]
+
+
+```
+1/
+	boot/
+		stage_param.dat
+	stage/
+		2d/
+			[.bntx jacket files]
+		data_gz/
+			[.dat.gz chart files]
+		sound/
+			[.wav.opus song files]
+```
+
+
+## ST [NOT RECOMMENDED]
+**NOTE: extraction does not include song jackets!**
+
+**Requirements:**
+- [Groove Coaster for Steam](https://steamcommunity.com/app/744060)
+- [quickbms](https://aluigi.altervista.org/quickbms.htm)
++ [`.alar` plugin](https://web.archive.org/web/20230818222812/http://aluigi.altervista.org/bms/alar.bms)
+- [Aqualead LZSS Decoder](https://github.com/Brolijah/Aqualead_LZSS)
+- [Mod The Coaster](https://lemocha7.github.io/Mod-The-Coaster)
+
+
+Right now, the game folder in `steamapps/common/Groove Coaster for Steam` should contain a whole bunch of `.aar` files. We'll need to extract them with a `quickbms` plugin.
+```
+Data/
+	[.aar archives]
+```
+
+### Extracting from Archives (`.aar`)
+We will be unpacking all the game's assets from the `.aar` archives.
+
+1. Open `quickbms.exe` and provide it `alar.bms`
+2. Open all `Data/Stage00###.aar` files
+3. Select output folder, and it will extract the files!
+
+Each `Stage00###` folder should contain `.dat` and `.asn` files.
+
+**NOTE: you cannot use the extracted `.dat` files until proceeding with next step. They are ALLZ encrypted.**
+
+
+### Decoding Data (`.dat`)
+`.dat` chart files are encrypted with ALLZ compression (modified LZSS).
+Drag each `.dat` file into [Aqualead_LZSS.exe](https://github.com/Brolijah/Aqualead_LZSS) and it will unpack it.
+
+We can automate several folders in CMD. Here I made a batch script, [`aqualead-lzss.bat`](guide-files/aqualead-lzss.bat).
+**The `.bat` script will go in each folder placed where the `.bat` is and convert all `.wav`s to `.ogg`s.**
+```
+mkdir "../Data-extract"
+for /r %%d in (.) do (
+	pushd %%d
+	mkdir "../../Data-extract/%%~nd"
+	for %%f in (*.*) do "../Aqualead_LZSS.exe" "%%f" "../../Data-extract/%%~nd/%%f"
+)
+```
+
+1. Move `Aqualead_LZSS.exe` and `aqualead-lzss.bat` into the directory that extracted the `.aar` files, then run the `.bat`.
+Chart `.dat` can now be used.
+
+
+### Converting Chart Audio (`.asn` ⇒ `.ogg`)
+`.asn` audio files are standard `.ogg` files **with a 20 byte header. Remove the header, and it will work as a standard `.ogg`.**
+
+This process can be done in bulk using [Mod The Coaster](https://lemocha7.github.io/Mod-The-Coaster).
+1. In *Mod The Coaster*, go to `ASN Trim`.
+2. Drag `.asn` files in the input box, then save the output. Done!
+
+
+### Converting Jackets
+**[I DO NOT KNOW WHERE JACKETS ARE STORED]**
+**[ATX FILES ARE JUST DDS WITH MODIFIED HEADER]**
+
+
+
+##
+
+Mod The Coaster ♡ [lemocha](https://lemocha7.github.io) 2024
