@@ -40,7 +40,7 @@ We need a audio conversion program that will convert to `.ogg`. For this example
 2. Click `File/Export/Export as OGG` and select any quality you desire. Done!
 
 
-We can automate several folders in CMD. Here I made a batch script, [`ffmpeg-to-ogg.bat`](files/ffmpeg-to-ogg-bat).
+We can automate several folders in CMD. Here I made a batch script, [`ffmpeg-to-ogg.bat`](../../raw/refs/heads/main/guide-files/ffmpeg-to-ogg.bat).
 **The `.bat` script will go in each folder placed where the `.bat` is and convert all `.wav`s to `.ogg`s.**
 ```
 for /r %%d in (.) do (
