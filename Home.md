@@ -3,7 +3,7 @@ Groove Coaster modding guide
 
 
 
-## [Extracting Charts](extract-charts.md)
+## [Extracting Charts](../Extracting-Charts)
 Each version uses different file extensions. Generally, AC charts are the easiest to convert into other versions.
 
 |									|AC								|SW										|ST								|APP								|
@@ -31,12 +31,12 @@ Arcade (AC)
 - **Arcade is rather difficult to emulate.**
 - Just put files in `data/stage`. Simple as that.
 
-[Switch](conv-sw.md) (SW)
+[Switch](../Convert-SW) (SW)
 - Chart and jacket data needs to be encryped as `.gz` and `.btnx`, respectively.
 - Jackets follow a different template than other versions, and need to be converted.
 - Audio needs to be converted to `.lopus` **at a slow speed. It took me around an hour per 100 songs.**
 
-[Steam](conv-st.md) (ST)
+[Steam](../Convert-ST) (ST)
 - **ST modding requires replacing songs, either DLC or from base game.**
 - **Currently, you cannot replace song jackets (which contain song title)**
 - All data needs to be encrypted in `.aar` archives.
@@ -47,7 +47,7 @@ Mobile (APP)
 
 
 
-## [Replacing Menu Music](replace-menu-music.md)
+## [Replacing Menu Music](../Replacing-Menu-Music)
 |					|AC								|SW									|ST							|
 |---------|-----------------|-------------------|---------------|
 |Format		|`.wav`						|`.wav.opus` (LOPUS)|`.ogg` / `.asn`|
@@ -61,7 +61,7 @@ Mobile (APP)
 
 
 ## Resources
-[File Formats](file-formats.md)
+[File Formats](../File-Formats)
 
 [Groove Coaster song list Spreadsheet](https://docs.google.com/spreadsheets/d/1Ia1Pj9P0OHSlMKTNB8HuUs1qk7ODr7MGuCyzzunbAZk)
 - Contains every song from AC, APP, ST, and SW
