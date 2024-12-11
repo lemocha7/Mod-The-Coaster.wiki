@@ -146,7 +146,7 @@ Each `Stage00###` folder should contain `.dat` and `.asn` files.
 `.dat` chart files are encrypted with ALLZ compression (modified LZSS).
 Drag each `.dat` file into [Aqualead_LZSS.exe](https://github.com/Brolijah/Aqualead_LZSS) and it will unpack it.
 
-We can automate several folders in CMD. Here I made a batch script, [`aqualead-lzss.bat`](guide-files/aqualead-lzss.bat).
+We can automate several folders in CMD. Here I made a batch script, [`aqualead-lzss.bat`](../../raw/refs/heads/main/guide-files/aqualead-lzss.bat).
 **The `.bat` script will go in each folder placed where the `.bat` is and convert all `.wav`s to `.ogg`s.**
 ```
 mkdir "../Data-extract"
