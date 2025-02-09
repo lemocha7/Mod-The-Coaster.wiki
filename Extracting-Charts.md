@@ -1,22 +1,25 @@
-**[TO DO:**
-**-	SW: file extract command, extracting charts and jackets**
-**- ST: find jacket location]**
+**TO DO:**
+- ST: find jacket location
 
-# Extract Charts
+
+# Extracting Charts
 Before we start porting charts to other games, the first thing we need are chart files.
 
-|Version|Size							|
-|-------|-----------------|
-|AC 4MAX|**67 GB**				|
-|AC 2		|**20 GB**				|
-|SW			|1.5 GB						|
-|APP		|1.3 GB	(partial)	|
-|SW DLC	|~45 MB per				|
-|ST			|507 MB						|
+|Version|Size			|
+|-------|-----------------------|
+|AC 4MAX|**67 GB**		|
+|AC 2	|**20 GB**		|
+|SW	|1.5 GB			|
+|SW DLC	|~45 MB per		|
+|APP	|1.3 GB	(partial)	|
+|ST	|507 MB			|
 
+
+***
 ## Downloading from APP's servers [EASIEST]
-**DOWNLOADER PROGRAM BUGGED, ONLY DOWNLOADS AUDIO FOR ~145 / 639 SONGS!**
-Contains some early exclusives.
+**NOTE: [MOBILE IS GOING END-OF-SERVICE AT THE END OR MARCH](https://www.taito.co.jp/en/mob/topics/26692)**
+
+**DOWNLOADER PROGRAM BUGGED, ONLY DOWNLOADS AUDIO FOR ~145 / 639 SONGS!** Contains some early exclusives.
 
 NOTE: You do not need the mobile game to do this. All data is freely available on Taito's servers.
 
@@ -28,14 +31,14 @@ For example: [https://dl.sp-taitostation.com/ios/gc2/tuneFile202008051122.pak](h
 - [Python](https://www.python.org)
 
 1. Run `start.bat` included in [gcm-downloader](https://github.com/Walter-o/gcm-downloader) and wait for it to install dependancies.
-	- **if dependancy install is throwing error**, open `requirements.txt` and change `lxml==4.5.2` to `lxml`.
+	- **if dependency install is throwing error**, open `requirements.txt` and change `lxml==4.5.2` to `lxml`.
 2. Once the app is running, type `1` (download all chart files) and wait for it to download in `data/ios/gc2/`.
 3. Done! All ZIP files have a password of **`eiprblFFv69R83J5`**.
 
 **[I have no idea what to do about `d4dja.zip` crashing the program, by the way.]**
 
 
-
+***
 ## AC [RECOMMENDED]
 Most expansive song list in the series.
 
@@ -57,69 +60,72 @@ data/
 ```
 
 
+***
 ## SW
-**NOTE: extraction does not include audio!**
 Currently the only version being updated, including all the newest songs.
 
 **Requirements:**
-- [Groove Coaster Wai Wai Party!!!](https://www.nintendo.com/en-ca/store/products/groove-coaster-wai-wai-party-switch/)
+- [GROOVE COASTER WAI WAI PARTY!!!!](https://www.nintendo.com/en-ca/store/products/groove-coaster-wai-wai-party-switch/)
+- Modded Switch with [nxdumptool](https://github.com/DarkMatterCore/nxdumptool) (or any other dumping software)
+- [vgmstream](https://vgmstream.org) / [vgmstream web player](https://katiefrogs.github.io/vgmstream-web)
 - [Switch-Toolbox](https://github.com/KillzXGaming/Switch-Toolbox)
-- Modded Switch (for dumping `.nsp` *or* `.xci` files. If already obtained, skip these)
-	- [Goldleaf](https://www.gamebrew.org/wiki/Goldleaf_Switch) (or any other game dumping homebrew)
-	- [nstool](https://github.com/jakcron/nstool) (or any other `.nsp` / `.xci` dumping software)
-	- [Lockpick RCM](https://github.com/shchmue/Lockpick_RCM) (can be skipped if you already have keys)
 
 
-### Extracting NSP
+### Dumping / Extracting Files
 **If you already have `.nsp` *or* `.xci` files, you can skip this step.**
 
-We will be using *Goldleaf* for this step.
-1. From the home menu, go to `Manage console contents/SD card/GROOVE COASTER WAI WAI PARTY!!!`.
-2. Click on which thing to dump, then click `Export`.
-3. Done! Dumps will be stored on SD as `switch/Goldleaf/export/title/###.nsp`.
+We'll be using [nxdumptool](https://github.com/DarkMatterCore/nxdumptool) to dump the files. Alternatively, you can use [nstool](https://github.com/jakcron/nstool) on a dumped `.nsp` file, but I couldn't get that to work :/
 
-|Content				|Size		|
+1. Open `nxdt_rw_poc` on the homebrew menu (applet mode works fine)
+2. Navigate to `user titles menu > 0100EB500D92E00 - GROOVE COASTER WAI WAI PARTY!!!!`
+3. Click on `nca / nca fs dump options` and select what you want to dump.
+4. Click on `Program #0 > RomFS` (Patch RomFS for update) and click `start nca fs section dump`
+3. Done! Extracted files will be stored on SD at `sdmc:/nxdt_rw_poc/NCA FS/User/Extracted/***`.
+
+|Content	|Size	|
 |---------------|-------|
-|Base game			|1530 MB|
-|Update (1.0.18)| 588 MB|
-|DLC						| ~40 MB|
+|Base game	|1530 MB|
+|Update (1.0.20)| 637 MB|
+|DLC		| ~40 MB|
 
+### Unzipping Charts (`.dat.gz` ⇒ `.dat`)
+Just un-zip the file and you should be good. [7-Zip](https://www.7-zip.org) can extract multiple archives at once (at least on Windows). Not sure about other platforms, sorry.
 
-### Extracting Files
-**[I GOT IT TO EXTRACT ONCE, BUT I DO NOT KNOW HOW TO FORMAT COMMAND]**
+### Converting Audio (`.wav.opus` ⇒ `.wav`)
+We'll be using [vgmstream](https://vgmstream.org) for this.
 
-We will be using nstool for this.
-1. Drag `nstool.exe` in the command prompt, then type `-x [...]`
-2. Command should look like `nstool.exe -x [...]`
+The [web player](https://katiefrogs.github.io/vgmstream-web) can convert songs 1-by-1. If you want to convert multiple at once, you have to use the command-line tool.
+1. Open the directory with your audio files in command prompt (`cd ###`)
+2. Enter `for %f in (*.wav.opus) do vgmstream-cli -o %f.wav %f` (replace "vgmstream-cli" with valid path to exe).
+3. Run the command. Files should be exported in your input directory.
 
-### Extracting Charts (`.dat.gz` ⇒ `.dat`)
-[use a program like 7zip which has multi zip extraction]
+### Converting Jackets (`.bntx` ⇒ `.dds`)
+We'll be using [Switch-Toolbox](https://github.com/KillzXGaming/Switch-Toolbox).
 
-### Extracting Jackets (`.bntx` ⇒ `.dds`)
-[in Switch-Toolbox, click Tools/Batch Export Textures]
-
+1. Open `toolbox.exe` and click on `Tools > Batch Export Textures`
+2. Open all the `.bntx` files to extract, then select a folder to output to. Done!
 
 ```
-1/
-	boot/
-		stage_param.dat
-	stage/
-		2d/
-			[.bntx jacket files]
-		data_gz/
-			[.dat.gz chart files]
-		sound/
-			[.wav.opus song files]
+boot/
+	stage_param.dat
+stage/
+	2d/
+		[.bntx jacket files]
+	data_gz/
+		[.dat.gz chart files]
+	sound/
+		[.wav.opus song files]
 ```
 
 
+***
 ## ST [NOT RECOMMENDED]
 **NOTE: extraction does not include song jackets!**
 
 **Requirements:**
 - [Groove Coaster for Steam](https://steamcommunity.com/app/744060)
 - [quickbms](https://aluigi.altervista.org/quickbms.htm)
-+ [`.alar` plugin](https://web.archive.org/web/20230818222812/http://aluigi.altervista.org/bms/alar.bms)
+	+ [`.alar` plugin](https://web.archive.org/web/20230818222812/http://aluigi.altervista.org/bms/alar.bms)
 - [Aqualead LZSS Decoder](https://github.com/Brolijah/Aqualead_LZSS)
 - [Mod The Coaster](https://lemocha7.github.io/Mod-The-Coaster)
 
@@ -175,6 +181,5 @@ This process can be done in bulk using [Mod The Coaster](https://lemocha7.github
 
 
 
-##
-
-Mod The Coaster ♡ [lemocha](https://lemocha7.github.io) 2024
+***
+Mod The Coaster ♡ [lemocha](https://lemocha7.github.io) 2024 - 2025
