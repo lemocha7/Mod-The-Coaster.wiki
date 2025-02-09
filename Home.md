@@ -23,7 +23,7 @@ Each version uses different file extensions. Generally, AC charts are the easies
 
 ## Converting Charts
 **NOTE: could not get AC4MAX exclusive songs to work.**
-**See [Groove Coaster song list Spreadsheet](https://docs.google.com/spreadsheets/d/1Ia1Pj9P0OHSlMKTNB8HuUs1qk7ODr7MGuCyzzunbAZk). Songs listed as 4.65, 4.71, or 4.74.**
+**See [song list spreadsheet](https://docs.google.com/spreadsheets/d/1Ia1Pj9P0OHSlMKTNB8HuUs1qk7ODr7MGuCyzzunbAZk). Songs listed as 4.65, 4.71, or 4.74.**
 
 Modding difficulty (easiest to hardest): AC > SW > ST
 
@@ -31,12 +31,12 @@ Arcade (AC)
 - **Arcade is rather difficult to emulate.**
 - Just put files in `data/stage`. Simple as that.
 
-[Switch](../Convert-SW) (SW)
+[Switch](Convert-SW) (SW)
 - Chart and jacket data needs to be encryped as `.gz` and `.btnx`, respectively.
 - Jackets follow a different template than other versions, and need to be converted.
 - Audio needs to be converted to `.lopus` **at a slow speed. It took me around an hour per 100 songs.**
 
-[Steam](../Convert-ST) (ST)
+[Steam](Convert-ST) (ST)
 - **ST modding requires replacing songs, either DLC or from base game.**
 - **Currently, you cannot replace song jackets (which contain song title)**
 - All data needs to be encrypted in `.aar` archives.
@@ -47,7 +47,7 @@ Mobile (APP)
 
 
 
-## [Replacing Menu Music](../Replacing-Menu-Music)
+## [Replacing Menu Music](Replacing-Menu-Music)
 |					|AC								|SW									|ST							|
 |---------|-----------------|-------------------|---------------|
 |Format		|`.wav`						|`.wav.opus` (LOPUS)|`.ogg` / `.asn`|
@@ -61,13 +61,13 @@ Mobile (APP)
 
 
 ## Resources
-[File Formats](../File-Formats)
+[File Formats](File-Formats)
 
 [song list spreadsheet](https://docs.google.com/spreadsheets/d/1Ia1Pj9P0OHSlMKTNB8HuUs1qk7ODr7MGuCyzzunbAZk)
 - Contains every song from AC, APP, ST, and SW
-- Lists all song names
+- Lists song names
 - Lists AC and SW IDs
-- Lists internal file names [WIP]
+- Lists internal file names
 - Lists Steam DLC IDs [WIP]
 
 
