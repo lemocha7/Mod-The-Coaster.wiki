@@ -3,7 +3,7 @@ Groove Coaster modding guide
 
 
 
-## [Extracting Charts](../Extracting-Charts)
+## [Extracting Charts](Extracting-Charts)
 Each version uses different file extensions. Generally, AC charts are the easiest to convert into other versions.
 
 |									|AC								|SW										|ST								|APP								|
