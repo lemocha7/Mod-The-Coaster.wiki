@@ -63,10 +63,10 @@ Mobile (APP)
 ## Resources
 [File Formats](../File-Formats)
 
-[Groove Coaster song list Spreadsheet](https://docs.google.com/spreadsheets/d/1Ia1Pj9P0OHSlMKTNB8HuUs1qk7ODr7MGuCyzzunbAZk)
+[song list spreadsheet](https://docs.google.com/spreadsheets/d/1Ia1Pj9P0OHSlMKTNB8HuUs1qk7ODr7MGuCyzzunbAZk)
 - Contains every song from AC, APP, ST, and SW
-- Lists AC IDs
-- Lists SW IDs [WIP]
+- Lists all song names
+- Lists AC and SW IDs
 - Lists internal file names [WIP]
 - Lists Steam DLC IDs [WIP]
 
@@ -74,4 +74,4 @@ Mobile (APP)
 
 ##
 
-Mod The Coaster ♡ [lemocha](https://lemocha7.github.io) 2024
+Mod The Coaster ♡ [lemocha](https://lemocha7.github.io) 2024 - 2025
