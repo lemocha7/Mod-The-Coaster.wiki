@@ -54,7 +54,7 @@ for /r %%d in (.) do (
 
 #### Non-DLC Charts:
 1. In [Mod The Coaster](https://lemocha7.github.io/Mod-The-Coaster), open `AAR Zip`, then input the `Song ID` **of the song you're replacing**.
-	- E.g. if you're replacing `Thrash Beat [21]` with `STAGER ALL CLEAR [487]`, set ID to 28.
+	- E.g. if you're replacing `Thrash Beat [21]` with `STAGER ALL CLEAR [487]`, set ID to 21.
 2. Enter all `.dat` chart files and `.ogg` / `.asn` audio files into the input box.
 3. Leave downloaded file name as is and **replace the existing chart file** in `Data/`. Done!
 
